@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Form Validation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <div class="form-header">
+        <h2>Create an Account</h2>
+        <p>Please fill in all details to get started.</p>
+      </div>
+
+      <form id="registrationForm" novalidate>
+        <!-- Full Name -->
+        <div class="form-group" id="group-fullname">
+          <label for="fullname">Full Name</label>
+          <div class="input-wrapper">
+            <input type="text" id="fullname" name="fullname" placeholder="e.g. Sai Prasanna" autocomplete="name">
+            <span class="status-icon"></span>
+          </div>
+          <small class="error-msg">Name is required</small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group" id="group-email">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <input type="email" id="email" name="email" placeholder="e.g. name@example.com" autocomplete="email">
+            <span class="status-icon"></span>
+          </div>
+          <small class="error-msg">Valid email is required</small>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group" id="group-phone">
+          <label for="phone">Phone Number</label>
+          <div class="input-wrapper">
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10">
+            <span class="status-icon"></span>
+          </div>
+          <small class="error-msg">Please enter a valid 10-digit phone number</small>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group" id="group-password">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" name="password" placeholder="At least 8 characters">
+            <button type="button" class="toggle-password" id="togglePassword" aria-label="Toggle password visibility">👁️</button>
+            <span class="status-icon"></span>
+          </div>
+          <div class="strength-meter" id="strengthMeter">
+            <div class="strength-bar" id="strengthBar"></div>
+          </div>
+          <small class="strength-text" id="strengthText">Password strength: Weak</small>
+          <small class="error-msg">Password must be at least 8 characters</small>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group" id="group-confirmPassword">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password">
+            <span class="status-icon"></span>
+          </div>
+          <small class="error-msg">Passwords do not match</small>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="form-group-checkbox" id="group-terms">
+          <label class="checkbox-label">
+            <input type="checkbox" id="terms" name="terms">
+            <span>I agree to the <a href="#">Terms & Conditions</a></span>
+          </label>
+          <small class="error-msg">You must accept the terms to continue</small>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span>Create Account</span>
+        </button>
+      </form>
+
+      <!-- Success Card (Hidden initially) -->
+      <div class="success-message" id="successMessage" style="display: none;">
+        <div class="success-icon">✓</div>
+        <h3>Registration Successful!</h3>
+        <p id="successDetails">Your account has been validated and created.</p>
+        <button type="button" class="reset-btn" id="resetBtn">Register Another</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
